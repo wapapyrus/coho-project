@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>박청용 Profile Card</title>
+    <style>
+        /* 1. 배경 설정: 화면 중앙 정렬 */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #05050a; /* 더 어두운 배경으로 네온 강조 */
+            font-family: 'Pretendard', sans-serif;
+            perspective: 1000px; /* 3D 효과를 위한 원근감 추가 */
+        }
+
+        /* 2. 명함 컨테이너 (90x50mm 규격 고정) */
+        .card-container {
+            width: 90mm;
+            height: 50mm;
+            background: #11111b;
+            border: 2px solid #6432ff;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 15px rgba(100, 50, 255, 0.4);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            overflow: hidden;
+            box-sizing: border-box; /* 패딩이 크기에 영향을 주지 않도록 설정 */
+        }
+
+        /* 3. 호버 애니메이션 (부드럽게 움직임) */
+        .card-container:hover {
+            transform: translateY(-10px) rotateX(10deg);
+            box-shadow: 0 15px 30px rgba(100, 50, 255, 0.7);
+            border-color: #9670ff;
+        }
+
+        /* 배경 장식 */
+        .card-container::before {
+            content: "ID: 0924-AI";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 8px;
+            color: #6432ff;
+            font-family: monospace;
+        }
+
+        /* 텍스트 스타일 */
+        .nickname {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #6432ff;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .name {
+            font-size: 32px;
+            margin: 0;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(100, 50, 255, 0.8);
+        }
+
+        .school-info {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .traits {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .trait-tag {
+            font-size: 10px;
+            padding: 2px 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            background: rgba(100, 50, 255, 0.1);
+        }
+
+        .goal {
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .goal span {
+            color: #6432ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="nickname">PROTOCOL: AI</div>
+        <h1 class="name">박청용</h1>
+        <div class="school-info">영동중학교 3학년 9반</div>
+        
+        <div class="traits">
+            <span class="trait-tag">#INTP</span>
+            <span class="trait-tag">#GAME</span>
+            <span class="trait-tag">#PIANO</span>
+        </div>
+
+        <div class="goal">FUTURE: <span>부자(RICH)</span></div>
+    </div>
+
+</body>
+</html>
